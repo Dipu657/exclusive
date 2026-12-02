@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exclusive | E-Commerce</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body>
+    <div class="topline">Summer Sale For All Swim Suits And Free Express Delivery - OFF 50%! <a href="#shop">ShopNow</a></div>
+<header class="header">
+  <a class="logo" href="/">Exclusive<span style="color:#db4444">.</span></a>
+  <nav class="nav"><a href="/">Home</a><a href="#shop">Shop</a><a href="#footer">Contact</a><a href="#footer">About</a></nav>
+  <div class="header-actions"><input id="search" class="search" placeholder="What are you looking for?"><button class="icon-btn" id="account-button" title="Account">♙ <small id="account-label" style="font-size:11px">Sign in</small></button><button class="icon-btn" id="cart-button" title="Cart">🛒<span class="count" id="cart-count">0</span></button></div>
+</header>
+<main>
+  <section class="hero"><div class="hero-copy"><span class="eyebrow">Welcome to Exclusive</span><h1>Everything you love, in one place.</h1><p>Discover great products across electronics, fashion, gaming and home lifestyle.</p><a class="primary" href="#shop" style="display:inline-block;text-decoration:none">Shop Now →</a></div><img src="{{ url_for('static', filename='assets/Banner.jpg') }}" alt="Featured collection"></section>
+  <section class="section" id="shop"><div class="section-head"><div><span class="eyebrow">Our Products</span><h2>Explore Our Products</h2><div class="section-sub"><span id="featured-count">0</span> products available</div></div></div><div class="category-list" id="category-list"><button class="active" data-category="All">All</button></div><div class="products" id="products"><p class="empty">Loading products…</p></div></section>
+  <section class="banner"><div><span class="eyebrow">Enhance Your Music Experience</span><h2>Feel the sound.<br>Live the moment.</h2><p>Explore our electronics collection today.</p><a href="#shop" class="primary" style="display:inline-block;text-decoration:none">Explore Now</a></div><img src="{{ url_for('static', filename='assets/jbl.png') }}" alt="JBL speaker"></section>
+</main>
+<footer class="footer" id="footer"><div class="footer-grid"><div><a class="logo" href="/" style="color:white">Exclusive.</a><p>Discover quality products at great prices. A simple shopping experience, from browsing to checkout.</p></div><div><h3>Support</h3><p>Dhaka, Bangladesh</p><p>support@example.com</p></div><div><h3>Quick Links</h3><a href="#shop">Shop</a><a href="#shop">Categories</a><a href="#footer">Privacy Policy</a></div><div><h3>Newsletter</h3><p>Get updates about new products and offers.</p><form id="newsletter-form"><input class="search" style="width:100%;background:#fff" type="email" required placeholder="Your email address"><button class="primary" style="margin-top:8px">Subscribe</button></form></div></div><div class="copyright">Copyright © <span id="year"></span> Exclusive. All rights reserved.</div></footer>
+<div class="shade" id="shade" data-close></div>
+<aside class="drawer" id="cart-drawer"><div class="drawer-head"><h2>Your Cart</h2><button class="close" data-close>×</button></div><div class="cart-items" id="cart-items"></div><div class="cart-bottom"><div class="total"><span>Subtotal</span><span id="cart-total">৳0</span></div><button class="primary" id="checkout-button">Proceed to Checkout</button></div></aside>
+<section class="modal" id="auth-modal"><div class="drawer-head"><h2>Welcome</h2><button class="close" data-close>×</button></div><form id="login-form" data-mode="login"><label>Email</label><input name="email" type="email" required placeholder="you@example.com"><label>Password</label><input name="password" type="password" required placeholder="Your password"><button class="primary">Sign In</button><p>New here? <button type="button" id="show-register">Create an account</button></p></form><form id="register-form" data-mode="register" class="hidden"><label>Your name</label><input name="name" required placeholder="Full name"><label>Email</label><input name="email" type="email" required placeholder="you@example.com"><label>Password (min. 6 characters)</label><input name="password" type="password" minlength="6" required><button class="primary">Create Account</button><p>Already registered? <button type="button" id="show-login">Sign in</button></p></form></section>
+<section class="modal" id="checkout-modal"><div class="drawer-head"><h2>Checkout</h2><button class="close" data-close>×</button></div><p>Enter your delivery information. Payment method: Cash on Delivery.</p><form id="checkout-form"><label>Full name</label><input name="name" required><label>Email</label><input name="email" type="email" required><label>Phone number</label><input name="phone" required><label>Delivery address</label><textarea name="address" rows="3" required></textarea><button class="primary">Place Order</button></form></section>
+<section class="modal" id="detail-modal"><div class="drawer-head"><h2>Product Details</h2><button class="close" data-close>×</button></div><div class="detail-content" id="detail-content"></div></section>
+<div class="toast" id="toast"></div>
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  </body>
+</html>
