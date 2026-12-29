@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#db4444"><title>Voice Shopping | Exclusive</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    .voice-main{max-width:1180px;margin:32px auto 70px;padding:0 5%}.voice-hero{background:#111;color:#fff;padding:34px clamp(20px,4vw,48px);border-radius:5px}.voice-hero h1{font:700 clamp(30px,4vw,44px)/1.15 Inter,sans-serif;margin:10px 0}.voice-hero p{color:#ddd;max-width:760px;line-height:1.7}.voice-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.voice-actions button{min-height:58px}.voice-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;margin-top:22px}.voice-card{border:1px solid var(--line);padding:24px;border-radius:5px;background:#fff}.voice-card h2{font:700 21px Inter;margin:0 0 15px}.voice-card p{line-height:1.65;color:#555}.voice-status{display:flex;align-items:center;gap:10px;margin-top:18px;color:#ddd}.voice-dot{width:10px;height:10px;border-radius:50%;background:#999}.voice-dot.active{background:#5be0a5}.voice-log{margin-top:16px;padding:18px;background:#fff;color:#171717;border-radius:4px;min-height:100px}.voice-log h2{font-size:13px;color:#777;margin:0 0 8px}.voice-log p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font-size:17px;line-height:1.6}.voice-form{display:flex;gap:10px;margin-top:16px}.voice-form input{min-width:0;flex:1;padding:14px;border:1px solid #ccc;border-radius:4px}.voice-small{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.voice-small button{background:#fff;border:1px solid #bbb;padding:10px 14px;border-radius:4px}.auth-box{margin-top:22px;border:1px solid var(--line);background:#fff;padding:22px;border-radius:5px}.special-id-panel{margin-top:14px;padding:14px;border:1px solid var(--line);border-left:4px solid var(--red);background:#fafafa}.special-id-panel p{font-size:24px;font-weight:800;letter-spacing:2px;margin:8px 0}.special-id-panel small{color:#555}.auth-box form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.auth-box label{display:block;font-weight:600;font-size:13px}.auth-box input{width:100%;padding:12px;border:1px solid #ccc;border-radius:4px;margin-top:5px}.auth-box .wide{grid-column:1/-1}.auth-toggle{border:0;background:none;color:#db4444;text-decoration:underline;padding:4px}.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:720px){.voice-grid{grid-template-columns:1fr}.auth-box form{grid-template-columns:1fr}.auth-box .wide{grid-column:auto}.voice-form{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <div class="topline">Exclusive — Accessible shopping <a href="/">Return to normal shop</a></div>
+  <header class="header"><a class="logo" href="/">Exclusive<span style="color:#db4444">.</span></a><nav class="nav" aria-label="Main navigation"><a href="/">Home</a><a href="/#shop">Shop</a><a href="/compare">Compare</a><a href="/voice-order" aria-current="page">Voice shopping</a></nav></header>
+  <main class="voice-main">
+    <section class="voice-hero" aria-labelledby="page-title"><span class="eyebrow">Accessible shopping assistant</span><h1 id="page-title">Voice shopping / ভয়েস শপিং</h1><p>Speak in Bangla or English. Find products even when pronunciation is not exact, add items to your cart, sign in, provide delivery details, and place an order by voice.</p>
+      <div class="voice-actions"><button class="primary" id="talk" type="button">🎙 Start voice shopping / কথা বলা শুরু</button><button class="secondary-choice" id="start" type="button">Load shop / দোকান চালু</button></div>
+      <div class="voice-status" aria-live="polite"><span class="voice-dot" id="dot"></span><span id="status">Ready / প্রস্তুত</span></div>
+      <div class="voice-log" aria-live="polite" aria-atomic="true"><h2>SHOPPING ASSISTANT</h2><p id="log">Voice shopping will start automatically. Say “list products” or “help”.</p></div>
+      <div class="voice-log"><h2>YOU SAID / আপনি বলেছেন</h2><p id="heard">—</p></div>
+      <form class="voice-form" id="typed"><label class="sr-only" for="cmd">Type a command</label><input id="cmd" autocomplete="off" placeholder="Type a command / কমান্ড লিখুন"><button class="primary" type="submit">Send</button></form>
+      <div class="voice-small"><button id="repeat" type="button">🔊 Repeat</button><button id="stop" type="button">Stop speaking</button><button id="voice" type="button" aria-pressed="true">Voice: On</button><button id="lang" type="button">English</button></div>
+    </section>
+    <section class="auth-box" aria-labelledby="auth-title"><h2 id="auth-title">Customer account / গ্রাহক অ্যাকাউন্ট</h2><p id="auth-help">Sign in before placing a voice order. New customers can create an account. Passwords must be typed for privacy; they are never collected by speech recognition. Sign in or register, then the assistant will ask for your delivery address, phone number, Special ID and payment method.</p>
+      <form id="voice-auth-form" data-mode="login">
+        <div id="auth-name-wrap" class="hidden"><label for="voice-auth-name">Full name</label><input id="voice-auth-name" name="name" autocomplete="name"></div>
+        <div><label for="voice-auth-email">Email address</label><input id="voice-auth-email" name="email" type="email" required autocomplete="email"></div>
+        <div><label for="voice-auth-password">Password</label><input id="voice-auth-password" name="password" type="password" required autocomplete="current-password"></div>
+        <div class="wide"><button class="primary" id="voice-auth-submit" type="submit">Sign in</button> <button class="auth-toggle" id="voice-auth-toggle" type="button">Create a new account</button></div>
+      </form>
+      <p id="auth-result" role="status" aria-live="polite"></p><div id="special-id-panel" class="special-id-panel hidden" aria-live="polite"><strong>Your Special ID / আপনার Special ID</strong><p id="special-id-value"></p><small>Keep this ID safe. Voice orders ask you to speak the eight digits after BL.</small></div>
+    </section>
+    <section class="voice-grid"><article class="voice-card"><h2>Voice commands</h2><p>Talk naturally: “I need a laptop”, “show me speakers”, “add two”, “what is in my cart?”, “I want to order”, “cash on delivery”, or “online payment”. If pronunciation is unclear, the assistant suggests similar products and reads the choices aloud.</p></article><article class="voice-card"><h2>Accessibility and privacy</h2><p>Use Chrome or Edge and allow microphone access. Passwords are entered in the labelled form, not spoken. Your account has a unique Special ID required for voice orders.</p></article></section>
+  </main>
+  <script src="{{ url_for('static', filename='js/voice.js') }}" defer></script>
+</body></html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin | Exclusive</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="tool-page">
+<a class="skip-link" href="#main">Skip to main content</a>
+<main id="main" tabindex="-1">
+<h1>Admin panel</h1><p id="msg" role="status"></p>
+<form id="login"><input name="email" type="email" placeholder="Email" aria-label="Email" required>
+<input name="password" type="password" placeholder="Password" aria-label="Password" required><button>Login</button></form>
+<div id="panel" hidden><button id="logout">Logout</button>
+<h2>Orders</h2><div class="scroll"><table id="orders"></table></div>
+<h2>Add product</h2><form id="add">
+<input name="title" placeholder="Title" aria-label="Title" required>
+<input name="price" type="number" step="0.01" min="0" placeholder="Price" aria-label="Price" required>
+<input name="category" placeholder="Category" aria-label="Category" required>
+<input name="stock" type="number" min="0" placeholder="Stock" aria-label="Stock" required>
+<input name="discount" type="number" min="0" max="100" value="0" aria-label="Discount percent">
+<input name="image" placeholder="Image path, e.g. assets/x.png" aria-label="Image path">
+<input name="description" placeholder="Description" aria-label="Description">
+<label><input name="featured" type="checkbox"> Featured</label><button>Add</button></form>
+<h2>Products</h2><div class="scroll"><table id="products"></table></div></div>
+
+</main>
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>
