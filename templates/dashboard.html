@@ -115,7 +115,7 @@
           <div class="panel-head"><h2>My Cart</h2><span class="count" id="cartSub"></span></div>
           <div id="cart"><div class="loading">Loading cart…</div></div>
           <div class="cart-total"><span>Cart total</span><span id="cartTotal">৳0.00</span></div>
-          <p style="margin:16px 0 0"><a class="primary" href="/#cart">Go to checkout</a></p>
+          <p style="margin:16px 0 0"><a class="primary" href="/">Return to shop and checkout</a></p>
         </section>
       </aside>
     </div>
@@ -187,7 +187,7 @@
 
   function getCartItems() {
     // Supports common cart storage keys used by the storefront.
-    for (const key of ['cart', 'shoppingCart', 'ecommerce_cart']) {
+    for (const key of ['flask_shop_cart', 'cart', 'shoppingCart', 'ecommerce_cart']) {
       try {
         const value = JSON.parse(localStorage.getItem(key) || 'null');
         if (Array.isArray(value)) return value;
@@ -225,8 +225,11 @@
   }
 
   document.getElementById('logoutBtn').addEventListener('click', async () => {
-    await fetch('/api/logout', {method: 'POST', credentials: 'same-origin'});
-    window.location.href = '/';
+    await try {
+      await fetch('/api/logout', {method: 'POST', credentials: 'same-origin'});
+    } finally {
+      window.location.href = '/';
+    }
   });
 
   loadDashboard().catch(error => {
