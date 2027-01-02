@@ -131,6 +131,13 @@ def admin_required(fn):
 def home():
     return render_template("index.html")
 
+
+@app.get("/dashboard")
+@login_required
+def dashboard_page():
+    """Customer profile dashboard: order history and browser-side cart."""
+    return render_template("dashboard.html")
+
 @app.get("/api/products")
 def products():
     db = get_db()
@@ -339,9 +346,26 @@ def payment_status():
 @app.get("/api/orders")
 @login_required
 def my_orders():
-    user=current_user()
-    rows=get_db().execute("SELECT * FROM orders WHERE user_id=? ORDER BY id DESC",(user["id"],)).fetchall()
-    return jsonify(orders=[dict(r) for r in rows])
+    user = current_user()
+    db = get_db()
+    rows = db.execute(
+        "SELECT * FROM orders WHERE user_id=? ORDER BY id DESC",
+        (user["id"],)
+    ).fetchall()
+
+    orders = []
+    for row in rows:
+        order = dict(row)
+        order["items"] = [
+            dict(item) for item in db.execute(
+                """SELECT product_title, quantity, unit_price
+                   FROM order_items WHERE order_id=? ORDER BY id""",
+                (order["id"],)
+            ).fetchall()
+        ]
+        orders.append(order)
+
+    return jsonify(success=True, orders=orders)
 
 @app.get("/api/admin/orders")
 @admin_required
@@ -524,7 +548,10 @@ def admin_page():
     return render_template("admin.html")
 
 @app.errorhandler(404)
-def not_found(_): return jsonify(success=False,message="Not found"),404
+def not_found(_error):
+    if request.path.startswith("/api/"):
+        return jsonify(success=False, message="Not found"), 404
+    return "Page not found", 404
 
 init_db()
 
