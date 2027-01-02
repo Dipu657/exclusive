@@ -4,16 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Shop electronics, fashion, gaming and home products at Exclusive.">
+  <meta name="theme-color" content="#ffffff">
   <title>Exclusive | Accessible Online Shopping</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-  <section id="access-choice" class="access-choice" role="dialog" aria-modal="true" aria-labelledby="access-title" aria-describedby="access-description">
+  <section id="access-choice" class="access-choice" role="dialog" aria-modal="true"
+    aria-labelledby="access-title" aria-describedby="access-description">
     <div class="access-choice-card">
       <p class="eyebrow">Welcome to Exclusive</p>
       <h1 id="access-title">How would you like to use this store?</h1>
-      <p id="access-description">Choose voice-guided shopping, or continue with the regular visual shopping website. You can use the keyboard: press Enter for voice shopping, or press 2 for the normal site.</p>
-      <p class="choice-note">বাংলা: ভয়েস শপিংয়ের জন্য Enter চাপুন। সাধারণ ওয়েবসাইটের জন্য 2 চাপুন।</p>
+      <p id="access-description">
+        Choose voice-guided shopping for spoken assistance, or continue with the regular visual shopping website.
+        Press Enter for voice shopping or 2 for the normal website.
+      </p>
+      <p class="choice-note" lang="bn">বাংলা: ভয়েস শপিংয়ের জন্য Enter চাপুন। সাধারণ ওয়েবসাইটের জন্য 2 চাপুন।</p>
       <p id="access-question" class="visually-hidden" aria-live="polite"></p>
       <button id="blind-mode" class="primary" type="button">1. Voice-guided shopping — press Enter</button>
       <button id="sighted-mode" class="secondary-choice" type="button">2. Normal visual shopping website</button>
@@ -21,86 +26,182 @@
       <p class="choice-note">You can change your choice later from the Voice shopping link.</p>
     </div>
   </section>
+
   <a class="skip-link" href="#main">Skip to main content</a>
   <div class="topline">Summer Sale — Free express delivery on selected items. <a href="#shop">Shop now</a></div>
+
   <header class="header">
     <a class="logo" href="/" aria-label="Exclusive home">Exclusive<span aria-hidden="true" style="color:#db4444">.</span></a>
     <nav class="nav" aria-label="Main navigation">
-      <a href="/">Home</a><a href="#shop">Shop</a>
+      <a href="/">Home</a>
+      <a href="#shop">Shop</a>
       <a href="/compare">Compare (<span id="compare-count">0</span>)</a>
-      <a href="/voice-order">Voice shopping</a><a href="#footer">Contact</a>
+      <a href="/voice-order">Voice shopping</a>
+      <a href="#footer">Contact</a>
     </nav>
     <div class="header-actions">
       <label class="visually-hidden" for="search">Search products</label>
       <input id="search" class="search" type="search" placeholder="Search products" autocomplete="off">
-      <button class="icon-btn" id="account-button" type="button" aria-label="Account: sign in">♙ <small id="account-label">Sign in</small></button>
-      <button class="icon-btn" id="cart-button" type="button" aria-label="Open shopping cart, 0 items">🛒 <span class="count" id="cart-count" aria-hidden="true">0</span></button>
+      <button class="icon-btn" id="account-button" type="button" aria-label="Account: sign in">
+        ♙ <small id="account-label">Sign in</small>
+      </button>
+      <button class="icon-btn" id="cart-button" type="button" aria-label="Open shopping cart, 0 items">
+        🛒 <span class="count" id="cart-count" aria-hidden="true">0</span>
+      </button>
     </div>
   </header>
+
   <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy"><span class="eyebrow">Welcome to Exclusive</span>
+      <div class="hero-copy">
+        <span class="eyebrow">Welcome to Exclusive</span>
         <h1 id="hero-title">Everything you love, in one place.</h1>
         <p>Discover great products across electronics, fashion, gaming and home lifestyle.</p>
         <a class="primary" href="#shop">Shop now</a>
       </div>
-      <img src="{{ url_for('static', filename='assets/Banner.jpg') }}" alt="Featured collection" onerror="this.hidden=true">
+      <img src="{{ url_for('static', filename='assets/Banner.jpg') }}"
+        alt="Featured collection" onerror="this.hidden=true">
     </section>
+
     <section class="section" id="shop" aria-labelledby="shop-title">
-      <div class="section-head"><div><span class="eyebrow">Our products</span><h2 id="shop-title">Explore our products</h2>
-        <p class="section-sub"><span id="featured-count">0</span> products available</p></div></div>
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Our products</span>
+          <h2 id="shop-title">Explore our products</h2>
+          <p class="section-sub"><span id="featured-count">0</span> products available</p>
+        </div>
+      </div>
       <div class="category-list" id="category-list" role="group" aria-label="Filter products by category">
         <button type="button" class="active" data-category="All" aria-pressed="true">All</button>
       </div>
-      <p id="product-status" class="section-sub" role="status" aria-live="polite" aria-atomic="true">Loading products…</p>
+      <p id="product-status" class="section-sub" role="status" aria-live="polite" aria-atomic="true">
+        Loading products…
+      </p>
       <div class="products" id="products" aria-label="Products"></div>
     </section>
-    <section class="banner" aria-labelledby="banner-title"><div><span class="eyebrow">Enhance your music experience</span>
-      <h2 id="banner-title">Feel the sound. Live the moment.</h2><p>Explore our electronics collection today.</p>
-      <a href="#shop" class="primary">Explore now</a></div>
-      <img src="{{ url_for('static', filename='assets/jbl.png') }}" alt="JBL speaker" onerror="this.hidden=true">
+
+    <section class="banner" aria-labelledby="banner-title">
+      <div>
+        <span class="eyebrow">Enhance your music experience</span>
+        <h2 id="banner-title">Feel the sound. Live the moment.</h2>
+        <p>Explore our electronics collection today.</p>
+        <a href="#shop" class="primary">Explore now</a>
+      </div>
+      <img src="{{ url_for('static', filename='assets/jbl.png') }}"
+        alt="JBL portable speaker" onerror="this.hidden=true">
     </section>
   </main>
-  <footer class="footer" id="footer"><div class="footer-grid">
-    <div><a class="logo" href="/" style="color:white">Exclusive.</a><p>Discover quality products at great prices. A simple shopping experience, from browsing to checkout.</p></div>
-    <div><h2>Support</h2><p>Dhaka, Bangladesh</p><p>support@example.com</p></div>
-    <div><h2>Quick links</h2><a href="#shop">Shop</a><a href="#shop">Categories</a></div>
-    <div><h2>Newsletter</h2><p>Get updates about new products and offers.</p>
-      <form id="newsletter-form"><label for="newsletter-email">Your email address</label><input id="newsletter-email" class="search" style="width:100%;background:#fff" type="email" name="email" required autocomplete="email"><button class="primary" style="margin-top:8px">Subscribe</button></form>
-    </div></div><p class="copyright">Copyright © <span id="year"></span> Exclusive. All rights reserved.</p>
+
+  <footer class="footer" id="footer">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="/" style="color:white">Exclusive.</a>
+        <p>Discover quality products at great prices. A simple shopping experience, from browsing to checkout.</p>
+      </div>
+      <div>
+        <h2>Support</h2>
+        <p>Dhaka, Bangladesh</p>
+        <p>support@example.com</p>
+      </div>
+      <div>
+        <h2>Quick links</h2>
+        <a href="#shop">Shop</a>
+        <a href="#shop">Categories</a>
+      </div>
+      <div>
+        <h2>Newsletter</h2>
+        <p>Get updates about new products and offers.</p>
+        <form id="newsletter-form">
+          <label for="newsletter-email">Your email address</label>
+          <input id="newsletter-email" class="search" style="width:100%;background:#fff"
+            type="email" name="email" required autocomplete="email">
+          <button class="primary" style="margin-top:8px" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <p class="copyright">Copyright © <span id="year"></span> Exclusive. All rights reserved.</p>
   </footer>
+
   <div class="shade" id="shade" data-close hidden></div>
-  <aside class="drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true" tabindex="-1">
-    <div class="drawer-head"><h2 id="cart-title">Your cart</h2><button class="close" type="button" data-close aria-label="Close cart">×</button></div>
+
+  <aside class="drawer" id="cart-drawer" role="dialog" aria-modal="true"
+    aria-labelledby="cart-title" aria-hidden="true" tabindex="-1">
+    <div class="drawer-head">
+      <h2 id="cart-title">Your cart</h2>
+      <button class="close" type="button" data-close aria-label="Close cart">×</button>
+    </div>
     <div class="cart-items" id="cart-items" aria-live="polite"></div>
-    <div class="cart-bottom"><div class="total"><span>Subtotal</span><span id="cart-total">৳0</span></div><button class="primary" id="checkout-button" type="button">Proceed to checkout</button></div>
+    <div class="cart-bottom">
+      <div class="total"><span>Subtotal</span><span id="cart-total">৳0</span></div>
+      <button class="primary" id="checkout-button" type="button">Proceed to checkout</button>
+    </div>
   </aside>
-  <section class="modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title" aria-hidden="true" tabindex="-1">
-    <div class="drawer-head"><h2 id="auth-title">Welcome</h2><button class="close" type="button" data-close aria-label="Close account dialog">×</button></div>
-    <form id="login-form" data-mode="login"><label for="login-email">Email</label><input id="login-email" name="email" type="email" required autocomplete="email">
-      <label for="login-password">Password</label><input id="login-password" name="password" type="password" required autocomplete="current-password">
-      <button class="primary">Sign in</button><p>New here? <button type="button" id="show-register">Create an account</button></p></form>
-    <form id="register-form" data-mode="register" class="hidden"><label for="register-name">Your name</label><input id="register-name" name="name" required autocomplete="name">
-      <label for="register-email">Email</label><input id="register-email" name="email" type="email" required autocomplete="email">
-      <label for="register-password">Password (minimum 6 characters)</label><input id="register-password" name="password" type="password" minlength="6" required autocomplete="new-password">
-      <button class="primary">Create account</button><p>Already registered? <button type="button" id="show-login">Sign in</button></p></form>
+
+  <section class="modal" id="auth-modal" role="dialog" aria-modal="true"
+    aria-labelledby="auth-title" aria-hidden="true" tabindex="-1">
+    <div class="drawer-head">
+      <h2 id="auth-title">Welcome</h2>
+      <button class="close" type="button" data-close aria-label="Close account dialog">×</button>
+    </div>
+    <form id="login-form" data-mode="login">
+      <label for="login-email">Email</label>
+      <input id="login-email" name="email" type="email" required autocomplete="email">
+      <label for="login-password">Password</label>
+      <input id="login-password" name="password" type="password" required autocomplete="current-password">
+      <button class="primary" type="submit">Sign in</button>
+      <p>New here? <button type="button" id="show-register">Create an account</button></p>
+    </form>
+    <form id="register-form" data-mode="register" class="hidden">
+      <label for="register-name">Your name</label>
+      <input id="register-name" name="name" required autocomplete="name">
+      <label for="register-email">Email</label>
+      <input id="register-email" name="email" type="email" required autocomplete="email">
+      <label for="register-password">Password (minimum 6 characters)</label>
+      <input id="register-password" name="password" type="password" minlength="6" required autocomplete="new-password">
+      <button class="primary" type="submit">Create account</button>
+      <p>Already registered? <button type="button" id="show-login">Sign in</button></p>
+    </form>
   </section>
-  <section class="modal" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title" aria-hidden="true" tabindex="-1">
-    <div class="drawer-head"><h2 id="checkout-title">Checkout</h2><button class="close" type="button" data-close aria-label="Close checkout">×</button></div>
-    <p>Enter your delivery information.</p><form id="checkout-form">
-      <label for="checkout-name">Full name</label><input id="checkout-name" name="name" required autocomplete="name">
-      <label for="checkout-email">Email</label><input id="checkout-email" name="email" type="email" required autocomplete="email">
-      <label for="checkout-phone">Phone number</label><input id="checkout-phone" name="phone" type="tel" required autocomplete="tel">
-      <label for="checkout-address">Delivery address</label><textarea id="checkout-address" name="address" rows="3" required autocomplete="street-address"></textarea>
-      <fieldset class="pay"><legend>Payment method</legend><label><input type="radio" name="payment_method" value="cod" checked> Cash on delivery</label>
-        <label id="pay-online" class="hidden"><input type="radio" name="payment_method" value="online"> Online payment (bKash, Nagad, Card)</label></fieldset>
-      <button class="primary">Place order</button></form>
+
+  <section class="modal" id="checkout-modal" role="dialog" aria-modal="true"
+    aria-labelledby="checkout-title" aria-hidden="true" tabindex="-1">
+    <div class="drawer-head">
+      <h2 id="checkout-title">Checkout</h2>
+      <button class="close" type="button" data-close aria-label="Close checkout">×</button>
+    </div>
+    <p>Enter your delivery information.</p>
+    <form id="checkout-form">
+      <label for="checkout-name">Full name</label>
+      <input id="checkout-name" name="name" required autocomplete="name">
+      <label for="checkout-email">Email</label>
+      <input id="checkout-email" name="email" type="email" required autocomplete="email">
+      <label for="checkout-phone">Phone number</label>
+      <input id="checkout-phone" name="phone" type="tel" required autocomplete="tel">
+      <label for="checkout-address">Delivery address</label>
+      <textarea id="checkout-address" name="address" rows="3" required autocomplete="street-address"></textarea>
+      <fieldset class="pay">
+        <legend>Payment method</legend>
+        <label><input type="radio" name="payment_method" value="cod" checked> Cash on delivery</label>
+        <label id="pay-online" class="hidden">
+          <input type="radio" name="payment_method" value="online"> Online payment (bKash, Nagad, Card)
+        </label>
+      </fieldset>
+      <button class="primary" type="submit">Place order</button>
+    </form>
   </section>
-  <section class="modal" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title" aria-hidden="true" tabindex="-1">
-    <div class="drawer-head"><h2 id="detail-title">Product details</h2><button class="close" type="button" data-close aria-label="Close product details">×</button></div>
+
+  <section class="modal" id="detail-modal" role="dialog" aria-modal="true"
+    aria-labelledby="detail-title" aria-hidden="true" tabindex="-1">
+    <div class="drawer-head">
+      <h2 id="detail-title">Product details</h2>
+      <button class="close" type="button" data-close aria-label="Close product details">×</button>
+    </div>
     <div class="detail-content" id="detail-content"></div>
   </section>
+
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
   <script src="{{ url_for('static', filename='js/access-choice.js') }}" defer></script>
   <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
-</body></html>
+</body>
+</html>
