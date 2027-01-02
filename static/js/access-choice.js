@@ -4,15 +4,19 @@
   if (!panel) return;
   const voiceButton = document.getElementById("blind-mode");
   const normalButton = document.getElementById("sighted-mode");
-  const question = "Welcome to Exclusive. Press Enter for voice-guided shopping, or press 2 for the normal visual website. বাংলা: ভয়েস শপিংয়ের জন্য Enter চাপুন, সাধারণ ওয়েবসাইটের জন্য 2 চাপুন।";
+  const englishQuestion = "Welcome to Exclusive. Press Enter for blind-friendly voice shopping, or press 2 for the normal visual website.";
+  const banglaQuestion = "ভয়েস শপিংয়ের জন্য Enter চাপুন, সাধারণ ওয়েবসাইটের জন্য 2 চাপুন।";
   function speakQuestion() {
     const live = document.getElementById("access-question");
-    live.textContent = question;
+    live.textContent = englishQuestion + " " + banglaQuestion;
     if (!("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(question);
-    u.lang = "en-US"; u.rate = 0.96;
-    window.speechSynthesis.speak(u);
+    const en = new SpeechSynthesisUtterance(englishQuestion);
+    en.lang = "en-US"; en.rate = 0.96;
+    const bn = new SpeechSynthesisUtterance(banglaQuestion);
+    bn.lang = "bn-BD"; bn.rate = 0.94;
+    window.speechSynthesis.speak(en);
+    window.speechSynthesis.speak(bn);
   }
   function choose(mode) {
     try { localStorage.setItem("exclusive_access_mode", mode); } catch (_) {}
