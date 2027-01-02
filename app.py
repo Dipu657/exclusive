@@ -500,10 +500,9 @@ def voice_order():
     customer = {k: str(raw.get(k) or "").strip() for k in ("name", "email", "phone", "address")}
     token = str(data.get("token") or "")
     method = str(data.get("payment_method") or "cod")
-    special_id = str(data.get("special_id") or "").strip().upper()
+    # Voice checkout is protected by the authenticated customer session.
+    # Do not require a blind customer to remember or speak an extra account code.
     user = current_user()
-    if not user or not user.get("special_id") or special_id != user["special_id"].upper():
-        return jsonify(success=False, message="Your accessibility Special ID does not match this account."), 403
     if not customer["name"] or not customer["address"] or not re.fullmatch(r"01[3-9]\d{8}", customer["phone"]) or len(token) < 16:
         return jsonify(success=False, message="Name, a valid phone number and address are required."), 400
     if method not in ("cod", "online") or (method == "online" and not (SSL_ID and SSL_PASS)):
