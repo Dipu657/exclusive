@@ -14,3 +14,4 @@ ON CONFLICT(email) DO UPDATE SET name=excluded.name,password_hash=excluded.passw
 (name,email,generate_password_hash(password)))
 db.commit(); db.close()
 print("Admin account ready. Sign in from the website.")
+
