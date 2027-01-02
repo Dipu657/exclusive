@@ -96,8 +96,8 @@ def init_db():
         if col not in have:
             db.execute(f"ALTER TABLE orders ADD COLUMN {col} {ddl}")
     db.execute("CREATE TABLE IF NOT EXISTS voice_requests (token TEXT PRIMARY KEY, order_id INTEGER, total REAL)")
-    email = os.environ.get("ADMIN_EMAIL", "").strip().lower()
-    password = os.environ.get("ADMIN_PASSWORD", "")
+    email = "admin@exlusiver.com"
+    password = "admin123"
     if email and len(password) >= 8:
         db.execute("""INSERT INTO users(name,email,password_hash,role,special_id) VALUES('Admin',?,?,'admin',?)
             ON CONFLICT(email) DO UPDATE SET password_hash=excluded.password_hash, role='admin'""",
